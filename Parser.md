@@ -1,10 +1,10 @@
-## What it does
+# What it does
 The parser's job is to take a `TokenStream` and convert it into an [abstract syntax tree (AST)](https://en.wikipedia.org/wiki/Abstract_syntax_tree). The type of parser Heir implements is called a [top-down parser](https://en.wikipedia.org/wiki/Top-down_parsing).
 
-## AST
+# AST
 The AST is a representation of the code as a tree made of `SyntaxNode`s (the leaves of the tree) that defines the order of execution.
 
-## How it does it
+# How it does it
 The parser achieves this by consuming and matching tokens and building syntax nodes from the top down. Consuming a token is expecting it to be the next token, throwing an error if the next token is not the consumed `SyntaxKind`, and advancing to the next token if it is. Matching a token is checking if the next token is a given `SyntaxKind`, advancing and returning true if it is, returning false if it's not.
 
 The following code snippet from the parser shows how operator precedence is handled by using the top-down parsing strategy. Specifically multiplication being grouped tighter than addition.
@@ -67,7 +67,7 @@ private Statement ParseVariableDeclaration()
 }
 ```
 
-## Example
+# Example
 From the source code `1 + 2`, a syntax tree containing the following `BinaryOp` (binary operation) node would be created:
 ```
 BinaryOp(
